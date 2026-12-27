@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="2027 Tracker" />
-  <link rel="apple-touch-icon" href="icon.jpeg" />
-  <link rel="icon" type="image/png" href="icon.jpeg" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <title>2027 Transformation Tracker</title>
   <style>
     :root {
@@ -123,7 +123,6 @@
       transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ring-label {
-      position: inset 0;
       position: absolute;
       inset: 0;
       display: flex;
@@ -224,25 +223,6 @@
       border-color: transparent;
     }
 
-    .macro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .macro-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 11px 12px;
-      border-radius: 16px;
-    }
-    .macro-box label { font-size: 0.74rem; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
-    .macro-box input {
-      width: 100%;
-      margin-top: 6px;
-      padding: 7px 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
     .progress-bar { height: 7px; background: var(--border); border-radius: 99px; margin-top: 7px; overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
 
@@ -259,6 +239,37 @@
       text-align: center;
     }
 
+    /* Schedule items */
+    .sched-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .sched-item.done {
+      background: linear-gradient(90deg, rgba(185, 230, 211, 0.32), rgba(191, 229, 255, 0.25));
+      border-color: rgba(79, 163, 130, 0.32);
+    }
+    .sched-item.done .sched-title { text-decoration: line-through; color: var(--muted); }
+    .sched-time {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: var(--lavender);
+      color: #2c2147;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sched-title { font-size: 0.9rem; font-weight: 700; flex: 1; }
+    .empty-msg { font-size: 0.84rem; color: var(--muted); text-align: center; padding: 14px 6px; }
+
     .timer-display { font-size: 2.3rem; font-weight: 900; text-align: center; margin: 10px 0 14px; font-variant-numeric: tabular-nums; }
     .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .btn {
@@ -266,472 +277,4 @@
       border-radius: 13px;
       padding: 10px 16px;
       font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--peach-deep), var(--lavender-deep));
-      color: #fff;
-    }
-    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-
-    textarea {
-      width: 100%;
-      min-height: 70px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      resize: vertical;
-    }
-
-    .heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(14px, 1fr)); gap: 4px; margin-top: 10px; }
-    .heat-cell { aspect-ratio: 1; border-radius: 4px; background: var(--border); cursor: pointer; }
-    .heat-1 { background: #ffd8cb; }
-    .heat-2 { background: #f5b9c9; }
-    .heat-3 { background: #d6c8ff; }
-    .heat-4 { background: #a8dec8; }
-    .heat-5 { background: #5cb592; }
-
-    .book-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg); border-radius: 13px; margin-bottom: 8px; font-size: 0.88rem; }
-    .badge { padding: 4px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; background: var(--lavender); color: #2c2147; }
-
-    .form-inline { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .form-inline input, .form-inline select { flex: 1; min-width: 120px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.86rem; }
-
-    nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      z-index: 30;
-    }
-    nav button { background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px; }
-    nav button.active { color: var(--lavender-deep); }
-    nav button span.ico { font-size: 1.2rem; }
-
-    .tab-view { display: none; }
-    .tab-view.active { display: block; }
-
-    /* Celebratory confetti particles */
-    .confetti {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 14px;
-      border-radius: 3px;
-      z-index: 99;
-      pointer-events: none;
-      animation: fall 1.4s ease-out forwards;
-    }
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(520deg); opacity: 0; }
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div>
-    <h1>2027 Tracker</h1>
-    <div class="sub-status">
-      <span id="syncDot" class="dot"></span>
-      <span id="syncText">Ready</span>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button class="icon-btn" id="syncNowBtn">Sync</button>
-    <button class="icon-btn" id="themeBtn">Theme</button>
-  </div>
-</header>
-
-<main>
-  <!-- TODAY TAB -->
-  <section id="tab-today" class="tab-view active">
-    <div class="date-bar">
-      <button class="icon-btn" id="prevDayBtn">&larr;</button>
-      <input type="date" id="datePicker" min="2027-01-05" max="2027-06-29" />
-      <button class="icon-btn" id="nextDayBtn">&rarr;</button>
-    </div>
-
-    <!-- Pastel Momentum Hero -->
-    <div class="hero-card">
-      <div class="ring-wrap">
-        <svg viewBox="0 0 84 84">
-          <circle class="ring-bg" cx="42" cy="42" r="34" />
-          <circle class="ring-fg" id="dayRing" cx="42" cy="42" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6" />
-        </svg>
-        <div class="ring-label" id="ringPercent">0%<span>today</span></div>
-      </div>
-      <div class="hero-copy">
-        <h2 id="heroHeadline">Day 1 of 176</h2>
-        <p class="hero-nudge" id="heroNudge">One pastel check-off at a time builds your 2027 momentum.</p>
-        <div class="pill-row">
-          <span class="pill" id="pillStreak">&#128293; 0d streak</span>
-          <span class="pill" id="pillWorkouts">&#128170; 0/5 wk</span>
-          <span class="pill" id="pillPushups">&#10024; 0/10 pushups</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Today's Wins <span id="doneCounterBadge" style="font-size:0.78rem;color:var(--lavender-deep);">0 / 5</span></h2>
-      <div id="habitsList"></div>
-    </div>
-
-    <div class="card">
-      <h2>Pushup Ladder <span style="font-size:0.76rem;color:var(--muted);">Milestone: 10 full</span></h2>
-      <div class="pushup-row">
-        <input type="number" id="pushupsInput" min="0" max="50" placeholder="0" />
-        <div style="flex:1;">
-          <div style="font-size:0.84rem;font-weight:700;" id="pushupLabel">0 of 10 full pushups</div>
-          <div class="progress-bar"><div class="progress-fill" id="bar-pushups" style="width:0%;background:var(--rose-deep);"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Fuel & Macros</h2>
-      <div class="macro-grid">
-        <div class="macro-box">
-          <label>Calories <span id="lbl-cal">/ 1900</span></label>
-          <input type="number" id="in-calories" placeholder="kcal" />
-          <div class="progress-bar"><div class="progress-fill" id="bar-calories" style="width:0%;background:var(--peach-deep);"></div></div>
-        </div>
-        <div class="macro-box">
-          <label>Protein <span id="lbl-pro">/ 82g</span></label>
-          <input type="number" id="in-protein" placeholder="g" />
-          <div class="progress-bar"><div class="progress-fill" id="bar-protein" style="width:0%;background:var(--mint-deep);"></div></div>
-        </div>
-        <div class="macro-box">
-          <label>Fiber <span id="lbl-fib">/ 30g</span></label>
-          <input type="number" id="in-fiber" placeholder="g" />
-          <div class="progress-bar"><div class="progress-fill" id="bar-fiber" style="width:0%;background:var(--sky-deep);"></div></div>
-        </div>
-        <div class="macro-box">
-          <label>Fats <span id="lbl-fat">/ 60g</span></label>
-          <input type="number" id="in-fats" placeholder="g" />
-          <div class="progress-bar"><div class="progress-fill" id="bar-fats" style="width:0%;background:var(--butter-deep);"></div></div>
-        </div>
-        <div class="macro-box" style="grid-column: span 2;">
-          <label>Carbs <span id="lbl-carb">/ 258g</span></label>
-          <input type="number" id="in-carbs" placeholder="g" />
-          <div class="progress-bar"><div class="progress-fill" id="bar-carbs" style="width:0%;background:var(--lavender-deep);"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Reflection Note</h2>
-      <textarea id="notesInput" placeholder="One win, energy level, or what felt easy today..."></textarea>
-    </div>
-  </section>
-
-  <!-- HEATMAP TAB -->
-  <section id="tab-goals" class="tab-view">
-    <div class="card">
-      <h2>176-Day Consistency Map <span style="font-size:0.75rem;color:var(--muted);">Jan 5 – Jun 29, 2027</span></h2>
-      <div class="heatmap" id="heatmapGrid"></div>
-    </div>
-    <div class="card">
-      <h2>Backup & Sync</h2>
-      <div class="btn-row" style="justify-content:flex-start;">
-        <button class="btn secondary" id="exportBtn">Export JSON Backup</button>
-        <button class="btn secondary" id="pullBtn">Pull from Sheet</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TIMER TAB -->
-  <section id="tab-timer" class="tab-view">
-    <div class="card" style="text-align:center;">
-      <h2 style="justify-content:center;">10-Minute Meditation Reset</h2>
-      <div class="timer-display" id="timerDisplay">10:00</div>
-      <div class="btn-row">
-        <button class="btn" id="timerStartBtn">Start</button>
-        <button class="btn secondary" id="timerPauseBtn">Pause</button>
-        <button class="btn secondary" id="timerResetBtn">Reset</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOOKS TAB -->
-  <section id="tab-books" class="tab-view">
-    <div class="card">
-      <h2>Reading Shelf</h2>
-      <div class="form-inline">
-        <input type="text" id="bookTitle" placeholder="Book title" />
-        <input type="text" id="bookAuthor" placeholder="Author" />
-        <select id="bookStatus">
-          <option value="Reading">Reading</option>
-          <option value="To Read">To Read</option>
-          <option value="Finished">Finished</option>
-        </select>
-        <button class="btn" id="addBookBtn">Add</button>
-      </div>
-      <div id="booksList"></div>
-    </div>
-  </section>
-</main>
-
-<nav>
-  <button class="active" data-tab="today"><span class="ico">&#10024;</span>Today</button>
-  <button data-tab="goals"><span class="ico">&#127808;</span>Map</button>
-  <button data-tab="timer"><span class="ico">&#129496;</span>Timer</button>
-  <button data-tab="books"><span class="ico">&#128218;</span>Books</button>
-</nav>
-
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsN2zQePYNexGfToxWJT92sUbV6ZZ5SXerXazglrG2vB-3JmfWMAUsqXeoqUrN_7-5/exec";
-  const START_DATE = "2027-01-05";
-  const END_DATE = "2027-06-29";
-  const STORAGE_KEY = "transformation_2027_v1";
-
-  const TARGETS = { calories: 1900, protein: 82, fiber: 30, fats: 60, carbs: 258 };
-  const HABITS = [
-    { key: "steps", title: "10,000 Steps", meta: "Daily movement", icon: "&#128099;", tint: "var(--sky)" },
-    { key: "workout", title: "Workout", meta: "5 days / week pace", icon: "&#128170;", tint: "var(--peach)" },
-    { key: "meditation", title: "Meditation (10m)", meta: "Calm reset", icon: "&#127807;", tint: "var(--mint)" },
-    { key: "read", title: "Read", meta: "Pages or chapter", icon: "&#128214;", tint: "var(--lavender)" },
-    { key: "supplements", title: "Supplements", meta: "Daily stack", icon: "&#10024;", tint: "var(--butter)" }
-  ];
-
-  let state = loadState();
-  let currentDate = clampDate(todayISO());
-  let syncTimeout = null;
-  let celebratedDates = new Set();
-
-  function todayISO() { return new Date().toISOString().slice(0, 10); }
-  function clampDate(d) { return d < START_DATE ? START_DATE : (d > END_DATE ? END_DATE : d); }
-  function loadState() {
-    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
-    return { logs: {}, books: [], theme: "light" };
-  }
-  function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  function getDay(date) {
-    if (!state.logs[date]) {
-      state.logs[date] = { steps: false, workout: false, meditation: false, read: false, supplements: false, pushups: "", calories: "", protein: "", fiber: "", fats: "", carbs: "", notes: "" };
-    }
-    return state.logs[date];
-  }
-
-  function setSyncStatus(text, mode) {
-    document.getElementById("syncText").textContent = text;
-    document.getElementById("syncDot").className = "dot" + (mode ? " " + mode : "");
-  }
-
-  async function pushToSheet() {
-    setSyncStatus("Syncing...", "syncing");
-    try {
-      await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "sync", data: state })
-      });
-      setSyncStatus("Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), "");
-    } catch (err) {
-      setSyncStatus("Offline (saved locally)", "error");
-    }
-  }
-
-  async function pullFromSheet() {
-    setSyncStatus("Loading...", "syncing");
-    try {
-      const res = await fetch(SCRIPT_URL);
-      const json = await res.json();
-      if (json && json.logs) { state = { ...state, ...json }; saveLocal(); renderAll(); setSyncStatus("Synced", ""); }
-      else { setSyncStatus("Ready", ""); }
-    } catch (err) { setSyncStatus("Local mode", "error"); }
-  }
-
-  function scheduleSync() { saveLocal(); clearTimeout(syncTimeout); syncTimeout = setTimeout(pushToSheet, 800); }
-
-  function burstConfetti() {
-    const colors = ["#ffcab8", "#d6c8ff", "#b9e6d3", "#ffebb3", "#ffc7dc", "#bfe5ff"];
-    for (let i = 0; i < 24; i++) {
-      const p = document.createElement("div");
-      p.className = "confetti";
-      p.style.left = Math.random() * 100 + "vw";
-      p.style.background = colors[i % colors.length];
-      p.style.animationDelay = (Math.random() * 0.35) + "s";
-      document.body.appendChild(p);
-      setTimeout(() => p.remove(), 1800);
-    }
-  }
-
-  function computeStreak(anchorISO) {
-    let streak = 0;
-    const d = new Date(anchorISO);
-    while (d >= new Date(START_DATE)) {
-      const iso = d.toISOString().slice(0, 10);
-      const log = state.logs[iso];
-      const count = log ? HABITS.filter(h => log[h.key]).length : 0;
-      if (count >= 3) { streak++; d.setDate(d.getDate() - 1); }
-      else break;
-    }
-    return streak;
-  }
-
-  function renderDay() {
-    document.getElementById("datePicker").value = currentDate;
-    const dayData = getDay(currentDate);
-    const dayNum = Math.max(1, Math.floor((new Date(currentDate) - new Date(START_DATE)) / 86400000) + 1);
-
-    const list = document.getElementById("habitsList");
-    list.innerHTML = "";
-    let doneCount = 0;
-
-    HABITS.forEach(h => {
-      const done = !!dayData[h.key];
-      if (done) doneCount++;
-      const el = document.createElement("div");
-      el.className = "habit-item" + (done ? " done" : "");
-      el.innerHTML = `
-        <div class="habit-left">
-          <div class="habit-chip" style="background:${h.tint};color:#362d38;">${h.icon}</div>
-          <div>
-            <div class="habit-title">${h.title}</div>
-            <div class="habit-meta">${h.meta}</div>
-          </div>
-        </div>
-        <span class="check-pill">${done ? "Done" : "Tap"}</span>
-      `;
-      el.onclick = () => {
-        dayData[h.key] = !dayData[h.key];
-        const nextDone = HABITS.filter(x => dayData[x.key]).length;
-        if (nextDone === HABITS.length && !celebratedDates.has(currentDate)) {
-          celebratedDates.add(currentDate);
-          burstConfetti();
-        }
-        renderDay();
-        renderHeatmap();
-        scheduleSync();
-      };
-      list.appendChild(el);
-    });
-
-    const pct = Math.round((doneCount / HABITS.length) * 100);
-    const circumference = 213.6;
-    document.getElementById("dayRing").style.strokeDashoffset = circumference - (circumference * pct) / 100;
-    document.getElementById("ringPercent").innerHTML = `${pct}%<span>today</span>`;
-    document.getElementById("doneCounterBadge").textContent = `${doneCount} / 5`;
-    document.getElementById("heroHeadline").textContent = `Day ${dayNum} of 176`;
-
-    const nudges = [
-      "Start with one easy check-off—motion creates motivation.",
-      "Nice start! Every small check locks in your identity.",
-      "Past halfway—you're building real compounding energy.",
-      "Almost a clean sweep. One more win keeps the chain alive.",
-      "Full 5/5 sweep! Tomorrow-you is already grateful."
-    ];
-    document.getElementById("heroNudge").textContent = nudges[doneCount];
-
-    const streak = computeStreak(currentDate);
-    document.getElementById("pillStreak").innerHTML = `&#128293; ${streak}d streak`;
-
-    const cur = new Date(currentDate);
-    const weekStart = new Date(cur); weekStart.setDate(cur.getDate() - cur.getDay());
-    let wkWorkouts = 0;
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(weekStart); d.setDate(weekStart.getDate() + i);
-      if (state.logs[d.toISOString().slice(0, 10)]?.workout) wkWorkouts++;
-    }
-    document.getElementById("pillWorkouts").innerHTML = `&#128170; ${wkWorkouts}/5 wk`;
-
-    const pushups = Number(dayData.pushups) || 0;
-    document.getElementById("pillPushups").innerHTML = `&#10024; ${pushups}/10 pushups`;
-    document.getElementById("pushupsInput").value = dayData.pushups;
-    document.getElementById("pushupLabel").textContent = `${pushups} of 10 full pushups`;
-    document.getElementById("bar-pushups").style.width = Math.min(100, Math.round((pushups / 10) * 100)) + "%";
-
-    document.getElementById("notesInput").value = dayData.notes || "";
-
-    Object.keys(TARGETS).forEach(k => {
-      const val = dayData[k] || "";
-      document.getElementById("in-" + k).value = val;
-      document.getElementById("bar-" + k).style.width = Math.min(100, Math.round(((Number(val) || 0) / TARGETS[k]) * 100)) + "%";
-    });
-  }
-
-  function renderHeatmap() {
-    const grid = document.getElementById("heatmapGrid");
-    grid.innerHTML = "";
-    const d = new Date(START_DATE);
-    const end = new Date(END_DATE);
-    while (d <= end) {
-      const iso = d.toISOString().slice(0, 10);
-      const count = state.logs[iso] ? HABITS.filter(h => state.logs[iso][h.key]).length : 0;
-      const cell = document.createElement("div");
-      cell.className = "heat-cell" + (count > 0 ? " heat-" + count : "");
-      cell.title = `${iso}: ${count}/5`;
-      cell.onclick = () => { currentDate = iso; switchTab("today"); renderDay(); };
-      grid.appendChild(cell);
-      d.setDate(d.getDate() + 1);
-    }
-  }
-
-  function renderBooks() {
-    const list = document.getElementById("booksList");
-    list.innerHTML = "";
-    (state.books || []).forEach((b, i) => {
-      const el = document.createElement("div");
-      el.className = "book-item";
-      el.innerHTML = `<div><strong>${b.title}</strong><div style="font-size:0.75rem;color:var(--muted);">${b.author || ""}</div></div><div style="display:flex;align-items:center;gap:6px;"><span class="badge">${b.status}</span><button class="icon-btn" style="padding:3px 7px;" onclick="removeBook(${i})">&times;</button></div>`;
-      list.appendChild(el);
-    });
-  }
-
-  window.removeBook = (i) => { state.books.splice(i, 1); renderBooks(); scheduleSync(); };
-  function switchTab(name) {
-    document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
-    document.getElementById("tab-" + name).classList.add("active");
-    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  }
-  function renderAll() { document.documentElement.setAttribute("data-theme", state.theme || "light"); renderDay(); renderHeatmap(); renderBooks(); }
-
-  document.querySelectorAll("nav button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-  document.getElementById("datePicker").onchange = (e) => { currentDate = clampDate(e.target.value); renderDay(); };
-  document.getElementById("prevDayBtn").onclick = () => { const d = new Date(currentDate); d.setDate(d.getDate() - 1); currentDate = clampDate(d.toISOString().slice(0, 10)); renderDay(); };
-  document.getElementById("nextDayBtn").onclick = () => { const d = new Date(currentDate); d.setDate(d.getDate() + 1); currentDate = clampDate(d.toISOString().slice(0, 10)); renderDay(); };
-  document.getElementById("pushupsInput").oninput = (e) => { getDay(currentDate).pushups = e.target.value; renderDay(); scheduleSync(); };
-  document.getElementById("notesInput").oninput = (e) => { getDay(currentDate).notes = e.target.value; scheduleSync(); };
-  Object.keys(TARGETS).forEach(k => {
-    document.getElementById("in-" + k).oninput = (e) => {
-      getDay(currentDate)[k] = e.target.value;
-      document.getElementById("bar-" + k).style.width = Math.min(100, Math.round(((Number(e.target.value) || 0) / TARGETS[k]) * 100)) + "%";
-      scheduleSync();
-    };
-  });
-  document.getElementById("addBookBtn").onclick = () => {
-    const title = document.getElementById("bookTitle").value.trim();
-    if (!title) return;
-    state.books.push({ title, author: document.getElementById("bookAuthor").value.trim(), status: document.getElementById("bookStatus").value });
-    document.getElementById("bookTitle").value = ""; document.getElementById("bookAuthor").value = "";
-    renderBooks(); scheduleSync();
-  };
-  document.getElementById("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; renderAll(); saveLocal(); };
-  document.getElementById("syncNowBtn").onclick = pushToSheet;
-  document.getElementById("pullBtn").onclick = pullFromSheet;
-  document.getElementById("exportBtn").onclick = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "2027-tracker-backup.json"; a.click();
-  };
-
-  let timerSec = 600, timerId = null;
-  function updateTimer() {
-    document.getElementById("timerDisplay").textContent = `${String(Math.floor(timerSec / 60)).padStart(2, "0")}:${String(timerSec % 60).padStart(2, "0")}`;
-  }
-  document.getElementById("timerStartBtn").onclick = () => { if (!timerId) timerId = setInterval(() => { if (timerSec > 0) { timerSec--; updateTimer(); } else { clearInterval(timerId); timerId = null; } }, 1000); };
-  document.getElementById("timerPauseBtn").onclick = () => { clearInterval(timerId); timerId = null; };
-  document.getElementById("timerResetBtn").onclick = () => { clearInterval(timerId); timerId = null; timerSec = 600; updateTimer(); };
-
-  renderAll();
-  pullFromSheet();
-</script>
-</body>
-</html>
+      font
